@@ -34,19 +34,19 @@
     <dependency>
       <groupId>se.fk.rimfrost.framework.regel.kommunicering</groupId>
       <artifactId>rimfrost-framework-regel-kommunicering</artifactId>
-      <version>0.1.4</version>
+      <version>0.2.0</version>
     </dependency>
     <dependency>
       <groupId>se.fk.rimfrost.framework.regel.kommunicering</groupId>
       <artifactId>rimfrost-framework-regel-kommunicering</artifactId>
-      <version>0.1.4</version>
+      <version>0.2.0</version>
       <classifier>tests</classifier>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>se.fk.rimfrost.framework.regel</groupId>
       <artifactId>rimfrost-framework-regel</artifactId>
-      <version>1.6.2</version>
+      <version>1.7.1</version>
       <classifier>tests</classifier>
       <scope>test</scope>
     </dependency>
