@@ -26,6 +26,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
@@ -58,7 +59,8 @@ public class KommuniceringControllerTest extends AbstractRegelKommuniceringTestB
             KommuniceringTestData.container(ersattningId, "ersattning",
                   objectMapper.writeValueAsString(KommuniceringTestData.ersattningData(1))),
             KommuniceringTestData.container(annanId, "annan", "{}")));
-      Mockito.when(handlaggningAdapter.readHandlaggning(handlaggning.id())).thenReturn(handlaggning);
+      Mockito.when(handlaggningAdapter.readHandlaggning(DEFAULT_HANDLAGGNING_INSTANCE_BASE_URL, handlaggning.id()))
+            .thenReturn(handlaggning);
       Mockito.when(sidAdapter.containsSid(any())).thenReturn(false);
    }
 
@@ -97,7 +99,7 @@ public class KommuniceringControllerTest extends AbstractRegelKommuniceringTestB
             .statusCode(204);
 
       var captor = ArgumentCaptor.forClass(HandlaggningUpdate.class);
-      verify(handlaggningAdapter).updateHandlaggning(captor.capture());
+      verify(handlaggningAdapter).updateHandlaggning(eq(DEFAULT_HANDLAGGNING_INSTANCE_BASE_URL), captor.capture());
       var stored = ErsattningData.fromJson(
             captor.getValue().handlaggning().yrkande().sakfragorStallningstaganden().getFirst().data(), objectMapper);
       assertNull(stored.getBeslutsutfall());
@@ -119,7 +121,7 @@ public class KommuniceringControllerTest extends AbstractRegelKommuniceringTestB
             .then()
             .statusCode(400);
 
-      verify(handlaggningAdapter, never()).updateHandlaggning(any());
+      verify(handlaggningAdapter, never()).updateHandlaggning(any(), any());
    }
 
    @Test
@@ -130,7 +132,7 @@ public class KommuniceringControllerTest extends AbstractRegelKommuniceringTestB
 
       assertEquals(400, response.getCode());
       assertEquals("No updated ersattning provided", response.getMessage());
-      verify(handlaggningAdapter, never()).updateHandlaggning(any());
+      verify(handlaggningAdapter, never()).updateHandlaggning(any(), any());
    }
 
    @Test
@@ -142,7 +144,7 @@ public class KommuniceringControllerTest extends AbstractRegelKommuniceringTestB
 
       assertEquals(400, response.getCode());
       assertEquals("Failed to process request due to duplicate ersattning ID", response.getMessage());
-      verify(handlaggningAdapter, never()).updateHandlaggning(any());
+      verify(handlaggningAdapter, never()).updateHandlaggning(any(), any());
    }
 
    @Test
@@ -153,6 +155,6 @@ public class KommuniceringControllerTest extends AbstractRegelKommuniceringTestB
 
       assertEquals(400, response.getCode());
       assertEquals("Failed to locate ersattning with id " + annanId, response.getMessage());
-      verify(handlaggningAdapter, never()).updateHandlaggning(any());
+      verify(handlaggningAdapter, never()).updateHandlaggning(any(), any());
    }
 }
