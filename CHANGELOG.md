@@ -2,6 +2,22 @@
 
 Changelog of rimfrost-regel-kommunicering.
 
+## 0.3.0 (2026-12-26)
+
+### Features
+
+-  bump rimfrost-framework-regel-kommunicering to 0.3.0 so the SID check sends anvandare as Idtyp (FKPOC-1653) ([16861](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering/commit/16861d4dee9a2a0) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  **deps**  update dependency se.fk.rimfrost.adapter.folkbokford:rimfrost-adapter-folkbokford to v1.1.9 ([156c4](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering/commit/156c403c8af247e) renovate[bot])  
+
+### Dependency updates
+
+- update dependency org.awaitility:awaitility to v4.4.1 ([a8f19](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering/commit/a8f19226d30df9b) renovate[bot])  
+- update forsakringskassan/.github digest to 28e041c ([460a6](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering/commit/460a6684578bbb1) renovate[bot])  
+- update dependency org.awaitility:awaitility to v4.4.0 ([73981](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering/commit/73981afd29171d6) renovate[bot])  
+- update dependency se.fk.rimfrost.framework.regel:rimfrost-framework-regel to v1.7.2 ([143e8](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering/commit/143e8a75d59dc04) renovate[bot])  
 ## 0.2.0 (2026-12-02)
 
 ### Features
