@@ -2,6 +2,13 @@
 
 Changelog of rimfrost-regel-kommunicering.
 
+## 0.4.0 (2026-12-29)
+
+### Features
+
+-  lägg till dep-check workflow för interna beroenden ([31096](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering/commit/310965d2a207c7f) Ulf Slunga)  
+-  lägg till dep-check workflow för interna beroenden ([a8ea3](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering/commit/a8ea3ffe89b7c25) Ulf Slunga)  
+
 ## 0.3.0 (2026-12-26)
 
 ### Features
